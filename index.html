@@ -49,6 +49,7 @@ body:has(#carte.on) footer{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #panel,#map{scroll-margin-top:62px}html{-webkit-text-size-adjust:100%}
 @media(max-width:800px){nav a{padding:8px 10px}.bar{grid-template-columns:96px 1fr 30px}.wrap{padding:16px 12px}}
+img.av{display:block;width:112px;height:112px;object-fit:cover;border:3px solid var(--o)}
 </style></head>
 <body>
 <header><img id="logo" alt="Logo ENIS" width="40" height="40"><span class="brand">Carrieres<b>.ENIS</b></span>
@@ -100,10 +101,10 @@ h("h2",{},"Carrières actives par ",h("span",{},"matière")),bars(MAT,MAT[0][1])
 h("h2",{},"Répartition par ",h("span",{},"région")),h("div",{class:"grid3"},REG.map(r=>h("div",{class:"card"},h("h3",{},r[0]),h("p",{},r[1])))),
 h("p",{class:"note"},"Source : documents du cours. Le tableau source ne contient pas le gouvernorat de Tozeur."))}
 /* À propos */
-const person=(n,r)=>h("div",{class:"card ctr"},h("div",{class:"av"},n.split(" ").map(w=>w[0]).join("")),h("h3",{},n),h("small",{class:"note"},r));
+const person=(n,r,k)=>h("div",{class:"card ctr"},k?h("img",{class:"av",src:IMG[k],alt:"Photo de "+n,width:"112",height:"112"}):h("div",{class:"av"},n.split(" ").map(w=>w[0]).join("")),h("h3",{},n),h("small",{class:"note"},r));
 function apropos(){$("#aproposC").replaceChildren(h("h1",{},"À ",h("span",{},"propos")),
 h("p",{class:"lead"},"Carrieres.ENIS est un site éducatif réalisé à l'École Nationale d'Ingénieurs de Sfax (ENIS) dans le cadre du cours Matériaux de construction. Il montre où se trouvent les carrières de Tunisie, quels matériaux elles fournissent et à quoi ils servent."),
-h("h2",{},"L'",h("span",{},"équipe")),h("div",{class:"grid3"},["Mohamed Aydi","Eya Kadri","Zaineb Rebai"].map(n=>person(n,"Équipe du projet · ENIS"))),
+h("h2",{},"L'",h("span",{},"équipe")),h("div",{class:"grid3"},[["Mohamed Aydi","team-mohamed"],["Eya Kadri","team-eya"],["Zaineb Rebai","team-zaineb"]].map(([n,k])=>person(n,"Équipe du projet · ENIS",k))),
 h("h2",{},"Notre ",h("span",{},"professeur")),h("div",{class:"grid3"},person("Ali Ellouze","Matériaux de construction · ENIS")),
 h("p",{class:"note"},"Contenu issu des documents du cours. Les sites marqués « À valider » sont indicatifs."))}
 /* Démarrage */
