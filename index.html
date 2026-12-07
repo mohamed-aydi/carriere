@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrieres.ENIS – Carte des carrières de Tunisie</title>
+<meta name="description" content="Carte interactive des carrières de Tunisie : localisation, matériaux et usages. Projet Matériaux de construction, ENIS.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Carrieres.ENIS"><meta property="og:description" content="Carte interactive des carrières de Tunisie">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--o:#ff7a00;--y:#ffc400;--k:#0d0d0d;--k2:#1a1a1a;--k3:#2a2a2a;--t:#f3f3f3;--m:#a8a8a8}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--k);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--k2);border-bottom:2px solid var(--o);position:sticky;top:0;z-index:1000;flex-wrap:wrap}
+header img{border-radius:50%}.brand{font-weight:800;font-size:1.2rem}.brand b{color:var(--o)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--t);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a.on{background:var(--o);color:#000}
+main{flex:1}section{display:none}section.on{display:block}
+#carte.on{display:grid;grid-template-columns:1fr clamp(340px,30vw,440px);height:calc(100dvh - 62px)}
+#map{height:100%;min-height:300px;background:#111}
+#panel{overflow:auto;padding:14px;background:var(--k2);border-left:1px solid var(--k3)}
+@media(max-width:800px){#carte.on{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#panel{border:0}}
+.wrap{max-width:1000px;margin:auto;padding:24px 16px}
+h1,h2{margin:24px 0 12px}h1{margin-top:0}h1 span,h2 span{color:var(--y)}.lead,.note{color:var(--m)}.note{font-size:.85rem;margin:8px 0}
+input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #444;background:var(--k);color:var(--t);font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.btn{display:inline-block;background:var(--o);color:#000;font:700 1rem inherit;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.ghost{background:none;color:var(--o);border:1px solid var(--o)}
+.chip{background:var(--k3);color:var(--t);border:1px solid #444;border-radius:99px;padding:9px 14px;margin:8px 6px 0 0;cursor:pointer}
+.chip.on{background:var(--y);color:#000;border-color:var(--y)}
+.item{display:block;width:100%;text-align:left;background:var(--k3);color:var(--t);border:0;border-left:4px solid var(--o);padding:10px 12px;margin:8px 0;border-radius:8px;cursor:pointer;font:inherit}
+.item:hover{background:#383838}.item small{display:block;color:var(--m)}
+.gal img{width:100%;border-radius:8px;margin:8px 0 0}
+.ph{height:140px;display:grid;place-items:center;margin:10px 0;border-radius:8px;background:linear-gradient(135deg,#262626,#4a3210);color:var(--m)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--y);color:#000;font-size:.8rem;margin:0 6px 6px 0}.warn{background:#ff5a36}
+dt{color:var(--y);font-weight:700;font-size:.85rem;margin-top:10px}dd{margin:0}dd ul{padding-left:20px}
+.pin{display:block;width:18px;height:18px;border-radius:50%;background:var(--y);border:3px solid #000;box-shadow:0 0 0 3px var(--o);animation:p 2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px #ff7a0033}}
+.card,.kpi{background:var(--k2);border:1px solid var(--k3);border-radius:12px;padding:16px}
+.grid3,.kpis{display:grid;gap:14px}
+.grid3,.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi b{display:block;font-size:2rem;color:var(--o)}.kpi small{color:var(--m)}
+.bar{display:grid;grid-template-columns:120px 1fr 36px;gap:8px;align-items:center;margin:5px 0;font-size:.9rem}
+.tr{height:10px;background:var(--k3);border-radius:9px;overflow:hidden}.tr i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--y))}
+.ctr{text-align:center}.av{width:64px;height:64px;border-radius:50%;background:var(--o);color:#000;font-weight:800;font-size:1.3rem;display:grid;place-items:center;margin:0 auto 8px}
+footer{text-align:center;padding:16px;color:var(--m);font-size:.85rem;border-top:1px solid var(--k3)}
+body:has(#carte.on) footer{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#panel,#map{scroll-margin-top:62px}html{-webkit-text-size-adjust:100%}
+@media(max-width:800px){nav a{padding:8px 10px}.bar{grid-template-columns:96px 1fr 30px}.wrap{padding:16px 12px}}
+</style></head>
+<body>
+<header><img id="logo" alt="Logo ENIS" width="40" height="40"><span class="brand">Carrieres<b>.ENIS</b></span>
+<nav aria-label="Navigation principale"><a href="#carte">Carte</a><a href="#apercu">Aperçu</a><a href="#apropos">À propos</a></nav></header>
+<main>
+<section id="carte" class="on"><div id="map" role="region" aria-label="Carte interactive des carrières de Tunisie"></div>
+<aside id="panel"><input id="q" type="search" placeholder="Rechercher une carrière, un gouvernorat…" aria-label="Rechercher"><div id="chips"></div><div id="list"></div><div id="detail" hidden></div></aside></section>
+<section id="apercu"><div class="wrap" id="apercuC"></div></section>
+<section id="apropos"><div class="wrap" id="aproposC"></div></section>
+</main>
+<footer>© 2026 Carrieres.ENIS · Projet Matériaux de construction · ENIS</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="images.js"></script>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),Q=QUARRIES;
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){const v=a[x];typeof v=="function"?e.addEventListener(x.slice(2),v):e.setAttribute(x,v)}e.append(...k.flat());return e};
+/* Navigation */
+const pages=["carte","apercu","apropos"],TN=[[30.2,7.5],[37.6,11.7]];let map,pinLayer,mf="Tous";
+function route(){let p=location.hash.slice(1);if(!pages.includes(p))p="carte";pages.forEach(i=>$("#"+i).classList.toggle("on",i==p));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+p));if(p=="carte"&&map)setTimeout(()=>map.invalidateSize(),50);scrollTo(0,0)}
+addEventListener("hashchange",route);
+/* Carte */
+function initMap(){map=L.map("map",{minZoom:5,zoomSnap:.5});map.fitBounds(TN);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,crossOrigin:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const g=L.layerGroup(GOV.map(v=>L.circleMarker([v[2],v[3]],{radius:v[1]?4+Math.sqrt(v[1])*2.6:3,color:"#ff7a00",weight:1,fillColor:"#ff7a00",fillOpacity:.35}).bindTooltip(v[0]+" : "+v[1]+" carrière(s) active(s)"))).addTo(map);
+pinLayer=L.layerGroup().addTo(map);L.control.layers(null,{"Carrières actives par gouvernorat":g,"Sites détaillés":pinLayer},{collapsed:innerWidth<800}).addTo(map)}
+function chips(){$("#chips").replaceChildren(...["Tous","Marbre","Calcaire","Sable","Argile"].map(m=>h("button",{class:"chip"+(m==mf?" on":""),type:"button",onclick:()=>{mf=m;chips();back()}},m)))}
+function item(q){return h("button",{class:"item",type:"button",onclick:()=>show(q)},h("b",{},q.nom),h("small",{},q.gov+" · "+q.mat+(q.ok?"":" · à valider")))}
+function draw(){const s=$("#q").value.toLowerCase().trim(),l=Q.filter(q=>(mf=="Tous"||q.mat==mf)&&(q.nom+q.gov+q.mat).toLowerCase().includes(s));
+$("#list").replaceChildren(...(l.length?l.map(item):[h("p",{class:"note"},"Aucune carrière trouvée.")]));
+if(map){pinLayer.clearLayers();l.forEach(q=>L.marker([q.lat,q.lng],{icon:L.divIcon({className:"",html:'<i class="pin"></i>',iconSize:[22,22]}),title:q.nom}).on("click",()=>show(q)).addTo(pinLayer).bindTooltip(q.nom))}}
+function back(){$("#detail").hidden=true;$("#list").hidden=false;draw();if(map)map.flyToBounds(TN);if(innerWidth<=800)$("#map").scrollIntoView({behavior:"smooth"})}
+function show(q){if(map)map.flyTo([q.lat,q.lng],9);const r=(a,b)=>h("div",{},h("dt",{},a),h("dd",{},b));
+$("#detail").replaceChildren(h("button",{class:"btn ghost",type:"button",onclick:back},"← Toutes les carrières"),
+q.img.length?h("div",{class:"gal"},q.img.map(s=>h("img",{src:s,alt:q.nom,loading:"lazy"}))):h("div",{class:"ph"},"📷 Photo à venir"),
+h("h2",{style:"margin-top:8px"},q.nom),h("p",{},h("span",{class:"tag"},q.mat),h("span",{class:"tag"},q.gov),q.ok?"":h("span",{class:"tag warn"},"À valider")),
+h("dl",{},r("Localisation",q.loc),r("Description",q.geo),r("Matériaux produits et usages",h("ul",{},q.usages.map(u=>h("li",{},u)))),q.fin?r("Finitions",q.fin.join(", ")):""),
+h("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://www.openstreetmap.org/?mlat="+q.lat+"&mlon="+q.lng+"#map=11/"+q.lat+"/"+q.lng},"Voir sur OpenStreetMap"));
+$("#list").hidden=true;$("#detail").hidden=false;$("#panel").scrollTo(0,0);if(innerWidth<=800)$("#panel").scrollIntoView({behavior:"smooth"})}
+/* Aperçu */
+const bars=(rows,mx)=>h("div",{},rows.map(([n,v])=>h("div",{class:"bar"},h("span",{},n),h("div",{class:"tr"},h("i",{style:"width:"+v/mx*100+"%"})),h("b",{},String(v)))));
+const kpi=(v,l)=>h("div",{class:"kpi"},h("b",{},String(v)),h("small",{},l));
+function apercu(){const tot=GOV.reduce((s,g)=>s+g[1],0),gs=[...GOV].sort((a,b)=>b[1]-a[1]);
+$("#apercuC").replaceChildren(h("h1",{},"Les carrières en ",h("span",{},"Tunisie")),
+h("p",{class:"lead"},"La Tunisie renferme des réserves potentielles très importantes en produits de carrières. Elles sont inégalement réparties : chaque région est connue pour l'abondance d'une ou deux substances utiles, ce qui permet de valoriser ces richesses par zone."),
+h("div",{class:"kpis"},kpi(tot,"carrières actives"),kpi(MAT.length,"matières exploitées"),kpi(gs[0][0],"1er gouvernorat ("+gs[0][1]+" carrières)")),
+h("h2",{},"Carrières actives par ",h("span",{},"gouvernorat")),bars(gs,gs[0][1]),
+h("h2",{},"Carrières actives par ",h("span",{},"matière")),bars(MAT,MAT[0][1]),
+h("h2",{},"Répartition par ",h("span",{},"région")),h("div",{class:"grid3"},REG.map(r=>h("div",{class:"card"},h("h3",{},r[0]),h("p",{},r[1])))),
+h("p",{class:"note"},"Source : documents du cours. Le tableau source ne contient pas le gouvernorat de Tozeur."))}
+/* À propos */
+const person=(n,r)=>h("div",{class:"card ctr"},h("div",{class:"av"},n.split(" ").map(w=>w[0]).join("")),h("h3",{},n),h("small",{class:"note"},r));
+function apropos(){$("#aproposC").replaceChildren(h("h1",{},"À ",h("span",{},"propos")),
+h("p",{class:"lead"},"Carrieres.ENIS est un site éducatif réalisé à l'École Nationale d'Ingénieurs de Sfax (ENIS) dans le cadre du cours Matériaux de construction. Il montre où se trouvent les carrières de Tunisie, quels matériaux elles fournissent et à quoi ils servent."),
+h("h2",{},"L'",h("span",{},"équipe")),h("div",{class:"grid3"},["Mohamed Aydi","Eya Kadri","Zaineb Rebai"].map(n=>person(n,"Équipe du projet · ENIS"))),
+h("h2",{},"Notre ",h("span",{},"professeur")),h("div",{class:"grid3"},person("Ali Ellouze","Matériaux de construction · ENIS")),
+h("p",{class:"note"},"Contenu issu des documents du cours. Les sites marqués « À valider » sont indicatifs."))}
+/* Démarrage */
+$("#q").addEventListener("input",draw);chips();
+if(window.L)initMap();else $("#map").textContent="Carte indisponible : connexion Internet requise.";
+draw();apercu();apropos();$("#logo").src=IMG.logo;document.querySelector("link[rel=icon]").href=IMG.logo;route();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
